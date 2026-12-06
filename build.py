@@ -72,27 +72,30 @@ weddings=[
  ('table','Dessert tables','Pair the centrepiece with macarons, cupcakes, or dessert cups.',order('Dessert table')),
 ]
 home_products=[(photo,*product[1:]) for photo,product in zip(('cups','chocolate','macarons'),products)]
-reels=[
- ('chocolate','DbgWLAMKlEY','The triple dark chocolate cake'),
- ('cups','DdCMVjYozQd','Tiramisu dessert cups'),
- ('macarons','C04s32oIOBu','Assorted macaron boxes'),
-]
-gallery_reels=[
- ('cupcakes','DeY4F0UEZXI','Floral cupcakes and decorated cookies'),
- ('festive-confections','DS76vS6iCp2','Festive cake, macarons and decorated cookies'),
-]
+page_reels={
+ 'index': [('cups','DdCMVjYozQd','Tiramisu dessert cups')],
+ 'collection': [('chocolate','DbgWLAMKlEY','The triple dark chocolate cake')],
+ 'occasions': [('cupcakes','DeY4F0UEZXI','Floral cupcakes and decorated cookies')],
+ 'gallery': [('festive-confections','DS76vS6iCp2','Festive cake, macarons and decorated cookies')],
+ 'order': [('macarons','C04s32oIOBu','Assorted macaron boxes')],
+}
+
+def page_films(key):
+ label=E(MENU[key]+' reels',quote=True)
+ return f'<section class="section paper page-films" aria-label="{label}"><div class="wrap">{film(page_reels[key])}</div></section>'
+
 doc('index',f'''
 <section class="hero"><picture class="hero-media"><source media="(max-width: 650px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="{MEDIA['tiramisu'][0]}" fetchpriority="high" width="1700" height="1480"></picture><div class="copy"><div class="eyebrow">A Colombo cake studio</div><h1>The sweet<br><em>centre of it.</em></h1><p>Custom cakes, tiramisu, and confections for the moments you want to remember.</p><div class="actions">{button('See the collection','collection.html','gold')}{button('Plan a cake','order.html','ghost')}</div></div><button class="motion" type="button">Pause motion</button></section>
+{page_films("index")}
 <div class="ticker caps"><span>Custom cakes</span><span>Tiramisu</span><span>Macarons</span><span>Wedding cakes</span></div>
 <section class="section"><div class="wrap">{head('The collection','A slice of something special.','From cocoa-dusted tiramisu to little boxes of colour.')}{cards(home_products,'bar-tiles')}</div></section>
 <section class="section dark"><div class="wrap split reveal">{img('wedding')}<div><div class="eyebrow">Weddings & celebrations</div><h2>A cake that feels like your day.</h2><p>Start with your date, guest count, and a design you love. Bring the cake and smaller sweets together around one idea.</p>{button('Explore wedding cakes','occasions.html','gold')}</div></div></section>
-<section class="section blush"><div class="wrap">{head('From the studio','The details make it.','See the colours, finishes, and little things that inspired this collection.')}{wall(['white','table-3','berries','table-5','table-6','table-4','collection','table-2'])}<p style="text-align:center">{button('See the gallery','gallery.html')}</p></div></section>
-<section class="section paper"><div class="wrap">{head('From Instagram','A closer look, in motion.')}{film(reels)}</div></section>''')
-doc('collection',sub('Cakes & confections','Find your flavour.','Browse the collection, then ask about availability and pricing on WhatsApp.')+f'<section class="section"><div class="wrap">{cards(products)}</div></section>')
-doc('occasions',sub('The wedding edit','Made for the moment.','From a softly painted cake to a table of bite-sized confections.')+f'<section class="section"><div class="wrap">{cards(weddings)}</div></section><section class="section dark"><div class="wrap split reveal">{img("table-7")}<div><div class="eyebrow">Before you enquire</div><h2>Bring the date and the details.</h2><p>Share your guest count, venue area, and a reference if you have one. The bakery can advise on availability and what works for the event.</p>{button("Check a date",order("Wedding cake"),"gold")}</div></div></section>')
-doc('gallery',sub('Cake Counter gallery','Up close.','Photos and reels from The Cake Counter’s own Instagram.')+f'<section class="section"><div class="wrap"><span class="ig-label">Tap a photo to see its original post</span>{wall(["collection-1","cupcakes-1","cake-forty"])}</div></section><section class="section paper"><div class="wrap">{head("Instagram reels","At the counter.")}{film(gallery_reels)}</div></section>')
+<section class="section blush"><div class="wrap">{head('From the studio','The details make it.','See the colours, finishes, and little things that inspired this collection.')}{wall(['white','table-3','berries','table-5','table-6','table-4','collection','table-2'])}<p style="text-align:center">{button('See the gallery','gallery.html')}</p></div></section>''')
+doc('collection',sub('Cakes & confections','Find your flavour.','Browse the collection, then ask about availability and pricing on WhatsApp.')+page_films('collection')+f'<section class="section"><div class="wrap">{cards(products)}</div></section>')
+doc('occasions',sub('The wedding edit','Made for the moment.','From a softly painted cake to a table of bite-sized confections.')+page_films('occasions')+f'<section class="section"><div class="wrap">{cards(weddings)}</div></section><section class="section dark"><div class="wrap split reveal">{img("table-7")}<div><div class="eyebrow">Before you enquire</div><h2>Bring the date and the details.</h2><p>Share your guest count, venue area, and a reference if you have one. The bakery can advise on availability and what works for the event.</p>{button("Check a date",order("Wedding cake"),"gold")}</div></div></section>')
+doc('gallery',sub('Cake Counter gallery','Up close.','Photos and reels from The Cake Counter’s own Instagram.')+page_films('gallery')+f'<section class="section"><div class="wrap"><span class="ig-label">Tap a photo to see its original post</span>{wall(["collection-1","cupcakes-1","cake-forty"])}</div></section>')
 options=['Custom cake','Wedding cake','Tiramisu','Chocolate cake','Macarons','Cookies or cupcakes','Dessert table','Something else']
-doc('order',sub('Pre-orders via WhatsApp','Tell us what you’re planning.','Put your request together, preview it, then send it to The Cake Counter on WhatsApp.')+f'''
+doc('order',sub('Pre-orders via WhatsApp','Tell us what you’re planning.','Put your request together, preview it, then send it to The Cake Counter on WhatsApp.')+page_films('order')+f'''
 <section class="section"><div class="wrap form-wrap"><div class="panel"><h2>Your enquiry</h2><form id="request"><div class="fields">
 <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>What are you looking for?<select name="type" required><option value="">Choose one</option>{''.join(f'<option>{x}</option>' for x in options)}</select></label>
