@@ -77,7 +77,10 @@ reels=[
  ('cups','DdCMVjYozQd','Tiramisu dessert cups'),
  ('macarons','C04s32oIOBu','Assorted macaron boxes'),
 ]
-gallery_reels=[('cupcakes','DeY4F0UEZXI','Floral cupcakes and decorated cookies')]
+gallery_reels=[
+ ('cupcakes','DeY4F0UEZXI','Floral cupcakes and decorated cookies'),
+ ('festive-confections','DS76vS6iCp2','Festive cake, macarons and decorated cookies'),
+]
 doc('index',f'''
 <section class="hero"><picture class="hero-media"><source media="(max-width: 650px)" srcset="assets/hero-mobile.webp"><img src="assets/hero.webp" alt="{MEDIA['tiramisu'][0]}" fetchpriority="high" width="1700" height="1480"></picture><div class="copy"><div class="eyebrow">A Colombo cake studio</div><h1>The sweet<br><em>centre of it.</em></h1><p>Custom cakes, tiramisu, and confections for the moments you want to remember.</p><div class="actions">{button('See the collection','collection.html','gold')}{button('Plan a cake','order.html','ghost')}</div></div><button class="motion" type="button">Pause motion</button></section>
 <div class="ticker caps"><span>Custom cakes</span><span>Tiramisu</span><span>Macarons</span><span>Wedding cakes</span></div>
